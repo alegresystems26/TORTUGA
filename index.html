@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html class="light scroll-smooth" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+    <title>TOURTUGA | Expediciones Conscientes</title>
+    
+    <!-- SEO & LCP Optimization: Preload Hero Image -->
+    <link rel="preload" as="image" href="https://lh3.googleusercontent.com/aida-public/AB6AXuAQe3heKPVoz9k_zMrbGXg_l0UedvgkBcJrdztodR8wurrUt0XFkenf4JdPeAQQJ9wpUDs90GRNvVKK19DWZEAoXma_Rt6UA05iThfKlBd22z1fjMXS7d_WjqIYNAENuFUQnx6r6woL-ufnsH7nswVpL_ZLuFeS3B_g7_SGzat_549pf3UbMakRfS-4tJuuBEQk42F1v149L1TLvTsNtTe9FFt5WU-ZHUMWkTY1cbusvqP_c5I_v1xG3W3o_OY3ZJerPZbic2MWaLc"/>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "background": "#fbf9f5",
+                        "secondary-container": "#fd8a42",
+                        "error": "#ba1a1a",
+                        "surface-container-highest": "#e4e2de",
+                        "inverse-primary": "#95d3ba",
+                        "on-secondary-container": "#682c00",
+                        "surface-variant": "#e4e2de",
+                        "on-surface-variant": "#404944",
+                        "outline-variant": "#bfc9c3",
+                        "on-background": "#1b1c1a",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#331200",
+                        "primary": "#003527",
+                        "secondary-fixed": "#ffdbca",
+                        "surface-container-high": "#eae8e4",
+                        "surface-tint": "#2b6954",
+                        "on-primary-fixed-variant": "#0b513d",
+                        "surface-dim": "#dbdad6",
+                        "surface-container-low": "#f5f3ef",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed-dim": "#95d3ba",
+                        "on-surface": "#1b1c1a",
+                        "on-error-container": "#93000a",
+                        "surface": "#fbf9f5",
+                        "surface-bright": "#fbf9f5",
+                        "inverse-on-surface": "#f2f0ed",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#002113",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#002117",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "outline": "#707974",
+                        "surface-container": "#efeeea",
+                        "tertiary": "#003623",
+                        "on-tertiary-container": "#31c98f",
+                        "on-secondary-fixed-variant": "#763300",
+                        "primary-container": "#064e3b",
+                        "secondary": "#9b4500",
+                        "tertiary-container": "#004f34",
+                        "tertiary-fixed": "#6ffbbe",
+                        "on-primary-container": "#80bea6",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "inverse-surface": "#30312e",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#b0f0d6",
+                        "secondary-fixed-dim": "#ffb68e",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    fontFamily: {
+                        "headline": ["Newsreader", "serif"],
+                        "body": ["Plus Jakarta Sans", "sans-serif"],
+                        "label": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Mobile-first resets */
+        html, body { overflow-x: hidden; width: 100%; -webkit-tap-highlight-color: transparent; }
+        .material-symbols-outlined { font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24; }
+        
+        /* Custom Styles */
+        .grain-overlay { background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB8vP-smbpNnp8DYZwbP7nDYzLFdZlEB0iTyrUW24z0HFv6WFAFR4SM_2iMm1i3T4-ezNWBuRrnSBJGgHEZG5z6hPkwewRUGDmuf-Wghw25n8Pftbp_kbxoXX6nNVD-7TvlrQI3BQ2y8VLcrK2VQ2AuTw9MA0R0_Z3hOHeyC37pa4KOxbr6LXvv3KN6qCAuhi_a9f7VGyI0CFGopu_JAzcT1Jw91jueOPoAMJ1UNcvfplhruk9C21gtVKJEHTjYU-PQ0XxtkXRQgF4'); opacity: 0.03; pointer-events: none; }
+        .editorial-grid-divider { position: relative; }
+        .editorial-grid-divider::after { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 1px; background-color: rgba(0, 53, 39, 0.1); }
+        
+        /* Hover effects disabled on touch devices for better UX */
+        @media (hover: hover) {
+            .grayscale-hover img { filter: grayscale(100%); transition: filter 0.5s ease; }
+            .grayscale-hover:hover img { filter: grayscale(0%); }
+        }
+        
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .mask-up { clip-path: inset(100% 0 0 0); transition: clip-path 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .serif-tight { letter-spacing: -0.02em; }
+        
+        /* SPA View Transitions */
+        .spa-view { display: none; opacity: 0; transition: opacity 0.4s ease-in-out; }
+        .spa-view.active { display: block; opacity: 1; }
+        .animate-on-scroll { opacity: 0; }
+
+        /* Accordion transition */
+        .accordion-content { transition: max-height 0.3s ease-out, padding 0.3s ease; max-height: 0; overflow: hidden; }
+        .accordion-content.open { max-height: 800px; padding-bottom: 2.5rem; }
+    </style>
+
+    <!-- Three.js Import Map -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-tertiary-fixed selection:text-primary">
+
+    <!-- GLOBAL NAVIGATION BAR -->
+    <nav class="fixed top-0 left-0 right-0 z-[90] bg-[#fbf9f5]/95 backdrop-blur-xl transition-all duration-300 border-b border-outline-variant/20 shadow-sm">
+        <div class="flex justify-between items-center w-full px-4 md:px-8 py-3 md:py-4 max-w-7xl mx-auto">
+            <button onclick="navigateTo('view-home')" class="text-xl md:text-2xl font-headline tracking-tight text-[#003527] serif-tight hover:opacity-80 transition-opacity active:scale-95">TOURTUGA</button>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-10">
+                <button onclick="navigateTo('view-catalog')" class="text-[#003527]/70 font-medium hover:text-[#9b4500] hover:-translate-y-0.5 transition-all duration-300">Destinos</button>
+                <button onclick="navigateTo('view-ethos')" class="text-[#003527]/70 font-medium hover:text-[#9b4500] hover:-translate-y-0.5 transition-all duration-300">Manifiesto</button>
+                <a href="https://wa.me/5491100000000?text=Hola%20TOURTUGA,%20quiero%20informaci%C3%B3n." target="_blank" class="text-[#003527]/70 font-medium hover:text-[#9b4500] hover:-translate-y-0.5 transition-all duration-300">Contacto</a>
+            </div>
+            
+            <div class="flex items-center gap-3 md:gap-4">
+                <a href="https://wa.me/5491100000000?text=Hola%20TOURTUGA,%20deseo%20reservar%20una%20expedici%C3%B3n." target="_blank" class="bg-primary text-on-primary px-4 md:px-6 py-2.5 md:py-2.5 text-[10px] md:text-sm font-label tracking-widest uppercase rounded-sm hover:-translate-y-1 active:scale-95 transition-all duration-300 shadow-lg shadow-primary/20 flex items-center gap-2 font-bold">
+                    <span class="material-symbols-outlined text-sm hidden md:block">send</span>
+                    Reservar
+                </a>
+                <!-- Mobile Menu Toggle Button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden text-primary p-2 active:scale-95 transition-transform flex items-center justify-center">
+                    <span id="menu-icon" class="material-symbols-outlined text-3xl">menu</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MOBILE MENU OVERLAY -->
+    <div id="mobile-menu" class="fixed inset-0 bg-background/98 backdrop-blur-2xl z-[85] flex flex-col items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="flex flex-col items-center gap-10 text-3xl font-headline text-primary">
+            <button onclick="closeMobileMenu(); navigateTo('view-home')" class="hover:text-secondary active:scale-95 transition-transform">Inicio</button>
+            <button onclick="closeMobileMenu(); navigateTo('view-catalog')" class="hover:text-secondary active:scale-95 transition-transform">Destinos</button>
+            <button onclick="closeMobileMenu(); navigateTo('view-ethos')" class="hover:text-secondary active:scale-95 transition-transform">Manifiesto</button>
+            <a href="https://wa.me/5491100000000?text=Hola%20TOURTUGA,%20quiero%20informaci%C3%B3n." target="_blank" onclick="closeMobileMenu()" class="hover:text-secondary active:scale-95 transition-transform">Contacto</a>
+        </div>
+    </div>
+
+    <!-- 3D INTERACTIVE WIDGET (Persistent) -->
+    <div id="turtle-widget" class="fixed bottom-4 right-4 md:bottom-6 md:right-6 w-20 h-20 md:w-32 md:h-32 rounded-full overflow-hidden shadow-2xl z-[100] border-2 md:border-4 border-white/50 cursor-pointer hover:scale-105 active:scale-95 transition-transform duration-300 bg-gradient-to-tr from-[#e0c3fc] to-[#8ec5fc]" title="¡Toca para que la tortuga salte!">
+        <!-- WebGL Canvas injected here -->
+    </div>
+
+    <!-- MAIN SPA CONTAINER -->
+    <main class="w-full overflow-hidden">
+
+        <!-- ==================== VIEW: HOME ==================== -->
+        <div id="view-home" class="spa-view active">
+            <!-- Hero Section -->
+            <section class="relative h-[100svh] w-full flex items-center justify-start overflow-hidden pt-16 md:pt-20">
+                <div class="absolute inset-0 z-0 scale-105 animate-[pulse-slow_10s_ease-in-out_infinite]">
+                    <img alt="Amazonas Canopy" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQe3heKPVoz9k_zMrbGXg_l0UedvgkBcJrdztodR8wurrUt0XFkenf4JdPeAQQJ9wpUDs90GRNvVKK19DWZEAoXma_Rt6UA05iThfKlBd22z1fjMXS7d_WjqIYNAENuFUQnx6r6woL-ufnsH7nswVpL_ZLuFeS3B_g7_SGzat_549pf3UbMakRfS-4tJuuBEQk42F1v149L1TLvTsNtTe9FFt5WU-ZHUMWkTY1cbusvqP_c5I_v1xG3W3o_OY3ZJerPZbic2MWaLc"/>
+                    <div class="absolute inset-0 bg-gradient-to-r from-primary/80 via-primary/50 to-transparent md:via-primary/40"></div>
+                    <div class="absolute inset-0 grain-overlay"></div>
+                </div>
+                <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-8 w-full animate-on-scroll">
+                    <div class="max-w-4xl space-y-4 md:space-y-6">
+                        <h1 class="font-headline text-5xl sm:text-7xl md:text-9xl text-white leading-[0.9] tracking-tight -ml-1 drop-shadow-lg">
+                            Explora con Propósito
+                        </h1>
+                        <p class="font-body text-base sm:text-lg md:text-2xl text-white/90 max-w-xl leading-relaxed drop-shadow-md">
+                            Conectando aventureros conscientes con los ecosistemas más vibrantes de Sudamérica.
+                        </p>
+                        <div class="pt-6 md:pt-8 flex flex-col sm:flex-row gap-3 md:gap-4 w-full sm:w-auto">
+                            <button onclick="navigateTo('view-catalog')" class="w-full sm:w-auto bg-secondary text-on-secondary px-8 md:px-10 py-4 font-label tracking-widest uppercase text-xs md:text-sm hover:-translate-y-1 active:scale-95 transition-all shadow-xl text-center">
+                                Descubrir Destinos
+                            </button>
+                            <button onclick="navigateTo('view-ethos')" class="w-full sm:w-auto bg-white/10 backdrop-blur-md border border-white/20 text-white px-8 md:px-10 py-4 font-label tracking-widest uppercase text-xs md:text-sm hover:bg-white/20 active:scale-95 transition-all text-center">
+                                Nuestra Visión
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute bottom-6 md:bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/60 animate-bounce">
+                    <span class="text-[10px] font-label tracking-[0.3em] uppercase">Deslizar</span>
+                    <div class="w-px h-8 md:h-12 bg-white/20 relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-1/2 bg-white animate-pulse"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Destinations Grid -->
+            <section class="py-16 md:py-32 px-4 md:px-8 max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 md:mb-20 gap-6 md:gap-8 animate-on-scroll">
+                    <div class="max-w-xl">
+                        <h2 class="font-headline text-4xl md:text-6xl text-primary leading-tight">Expediciones de Impacto</h2>
+                        <div class="h-1 w-16 md:w-24 bg-tertiary-fixed mt-4 md:mt-6"></div>
+                    </div>
+                    <p class="font-body text-sm md:text-base text-on-surface-variant max-w-sm">
+                        Seleccionamos destinos donde la aventura se encuentra con la regeneración ambiental y el respeto cultural.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start">
+                    <div onclick="navigateTo('view-details')" class="md:col-span-7 group cursor-pointer relative animate-on-scroll">
+                        <div class="aspect-[4/5] overflow-hidden relative shadow-2xl rounded-sm">
+                            <img loading="lazy" alt="Amazonas" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXkPyw77883LEtqcpnOFGUY8-A1FexRJXrJi0KWU4GTESRfUqv_qrGp22zbf2rBMbDfa3FOdsIrvvkL6fqtEDq3pwW4zt8UsEH_PXVsUlvgZCLwC6kfFFj4Zy2sosyeHL7EFd2krYLQccAw5d2AO1cUzufVztUUWsFqKojh6zsDAWqDOFgPeBkURUtir2tuvgcmCKWKgOL9uNnLJaqw57uL1wKvx5U9C3w5RadoKHYSgAMQ8mKHyLQg9DEEIWI2Flf6fY3HYRL48E"/>
+                            <div class="absolute top-4 md:top-6 left-4 md:left-6 z-20">
+                                <span class="bg-tertiary-fixed text-primary font-label px-3 py-1 text-[10px] tracking-widest uppercase font-bold shadow-md">Popular</span>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent opacity-80"></div>
+                            <div class="absolute bottom-6 md:bottom-10 left-6 md:left-10 text-white pr-6">
+                                <span class="font-label text-[10px] md:text-xs tracking-widest uppercase mb-2 block opacity-80">Colombia / Brasil</span>
+                                <h3 class="font-headline text-3xl md:text-4xl">Amazonas Profundo</h3>
+                            </div>
+                        </div>
+                        <div class="mt-4 md:mt-6 flex justify-between items-start border-b border-outline-variant pb-4 md:pb-6">
+                            <p class="font-body text-xs md:text-sm text-on-surface-variant max-w-xs italic">Inmersión total en la selva virgen con guías indígenas locales.</p>
+                            <span class="material-symbols-outlined text-primary group-hover:translate-x-2 transition-transform">arrow_forward</span>
+                        </div>
+                    </div>
+                    <div class="md:col-span-5 flex flex-col gap-12 md:gap-24 md:pt-32">
+                        <div onclick="navigateTo('view-catalog')" class="group cursor-pointer animate-on-scroll">
+                            <div class="aspect-square overflow-hidden relative rounded-sm shadow-xl">
+                                <img loading="lazy" alt="Cerro Tusa" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4SE2YH-_fB1tTi1i8dPsdzTLZsiobl8MmXdBrug2W3zBH5mYzN6Ho4VwfTbtt6zQSxbCCnmuzW4kjiMLGKu8jQgMcXZpxJ9ruS6Q7iKcjCQZTs2YQryF8hdfKMfbd2t_QN7wfh4OmbCfp-0NA_uTdA5Xz4ffzYVhJWPWHajx6FOrxb5xfiIoL24FD6H3tbb3g0nbdU8HQ-aUrjeXhSZP4IHI-hZvLJ4Yqjd2fWSYBOCO16NkzdLA8shtS3F9XNVTYwZsW83HRyn4"/>
+                                <div class="absolute bottom-4 md:bottom-6 right-4 md:right-6 text-right">
+                                    <span class="bg-white/90 backdrop-blur px-3 md:px-4 py-1.5 md:py-2 text-primary font-headline text-lg md:text-xl shadow-md">Cerro Tusa</span>
+                                </div>
+                            </div>
+                            <div class="mt-4 md:mt-6 border-b border-outline-variant pb-4 md:pb-6">
+                                <p class="font-label text-[10px] md:text-xs tracking-widest uppercase text-secondary font-bold mb-1 md:mb-2">Ascenso Técnico</p>
+                                <p class="font-body text-xs md:text-sm text-on-surface-variant">Conquista la pirámide natural más alta del mundo.</p>
+                            </div>
+                        </div>
+                        <div onclick="navigateTo('view-catalog')" class="group cursor-pointer animate-on-scroll">
+                            <div class="aspect-[3/2] overflow-hidden relative rounded-sm shadow-xl">
+                                <img loading="lazy" alt="Bolivia" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAN4yS1vbiSHnWKvSHx6UEFANcM2TlzwGkddmCQJSoV4cs28xhJ8HC0-JB0nwD17A3r21qUhtdbZd9ka5RyQYOCOnw0aTJXQrwQyFFFO5KRA--4WN2v5dUG6kaN8vyDUGbuqhrT6o7c6ZLWfTvE3RGvJyG6x23dtf9FvQTY9uVrSNXOkRgt88Lf6JKmT9kY2fH2RdgG8adJYxzmaxoYR_o7lrOdhwiNs8eY0J3_3_PlBKi8xuYYgkXsid-B7i3-YtJIPuAiC8YrHUo"/>
+                                <div class="absolute top-4 md:top-6 right-4 md:right-6">
+                                    <span class="bg-tertiary-fixed text-primary font-label px-3 py-1 text-[10px] tracking-widest uppercase font-bold shadow-md">Novedad</span>
+                                </div>
+                            </div>
+                            <div class="mt-4 md:mt-6 border-b border-outline-variant pb-4 md:pb-6 flex justify-between items-end">
+                                <div>
+                                    <h3 class="font-headline text-2xl md:text-3xl text-primary">Salar de Uyuni</h3>
+                                    <p class="font-body text-xs md:text-sm text-on-surface-variant mt-1 md:mt-2">El espejo del cielo boliviano.</p>
+                                </div>
+                                <span class="text-[10px] md:text-xs font-label tracking-tighter opacity-40">03 / 12</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Manifest Section -->
+            <section class="bg-surface-container-low py-16 md:py-32">
+                <div class="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-center">
+                    <div class="relative order-2 md:order-1 animate-on-scroll">
+                        <img loading="lazy" alt="Cultura Local" class="w-full aspect-[4/5] object-cover shadow-2xl rounded-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXiO672wwataZ6rPfaeNtVbIe3TsV0WWqEgGCpLiu_MtiiYHE1e6A5orh56xxCWnmupusdoRwTMu37BnZS8TQRnGQJNjI83eSNYwhF8kbLz7Bl3GG2DtDKXPJDjBc-MW0WgGIhSG9aEdV_fBXfBvUOaQX5kZRRfELG-ya5RP0ALqQCBZK6adJ9QRuR-v7gVDOADIFlo8DsaZnfj8LkBym6_xUOpDRs7PXYDRtBw0uaXnHIvNwFL3c_VlFRJtH9ejHBn5HW0M57quo"/>
+                        <div class="absolute -bottom-6 -right-4 md:-bottom-10 md:-right-10 bg-primary p-6 md:p-12 text-white w-56 md:w-72 shadow-xl hidden sm:block">
+                            <p class="font-headline text-lg md:text-2xl italic leading-relaxed">"No heredamos la tierra de nuestros ancestros, la pedimos prestada a nuestros hijos."</p>
+                        </div>
+                    </div>
+                    <div class="space-y-6 md:space-y-8 order-1 md:order-2 animate-on-scroll">
+                        <span class="font-label text-[10px] md:text-xs tracking-[0.4em] uppercase text-secondary font-bold">Nuestro Manifiesto</span>
+                        <h2 class="font-headline text-4xl sm:text-5xl md:text-7xl text-primary leading-[1.1]">Viajar es un Acto Político y Espiritual.</h2>
+                        <p class="font-body text-sm md:text-lg text-on-surface-variant leading-relaxed">
+                            En TOURTUGA, creemos que el turismo convencional ha llegado a su fin. Diseñamos experiencias que no solo transforman al viajero, sino que fortalecen la biodiversidad y la economía de las comunidades que nos reciben. 
+                        </p>
+                        <div class="pt-2 md:pt-4">
+                            <button onclick="navigateTo('view-ethos')" class="inline-flex items-center gap-3 md:gap-4 text-primary font-label tracking-widest uppercase text-xs md:text-sm font-bold border-b-2 border-tertiary-fixed pb-2 hover:gap-6 active:scale-95 transition-all">
+                                Leer Manifiesto
+                                <span class="material-symbols-outlined text-sm md:text-base">trending_flat</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Newsletter -->
+            <section class="py-16 md:py-32 px-4 max-w-4xl mx-auto text-center animate-on-scroll">
+                <h2 class="font-headline text-3xl md:text-5xl text-primary mb-4 md:mb-6">Sé el primero en explorar lo inexplorado.</h2>
+                <p class="font-body text-sm md:text-base text-on-surface-variant mb-8 md:mb-12 px-4">Únete a nuestra bitácora mensual de expediciones conscientes y destinos emergentes.</p>
+                <form onsubmit="event.preventDefault(); alert('Suscrito con éxito.');" class="flex flex-col sm:flex-row gap-3 md:gap-4 w-full max-w-md mx-auto sm:max-w-none">
+                    <input class="flex-grow bg-surface-container-low border border-outline-variant/50 focus:border-primary focus:ring-1 focus:ring-primary py-4 px-6 font-body text-sm rounded-sm outline-none transition-all w-full" placeholder="Tu correo electrónico" type="email" required/>
+                    <button type="submit" class="bg-primary text-on-primary px-8 md:px-10 py-4 font-label tracking-widest uppercase text-xs md:text-sm hover:-translate-y-1 active:scale-95 transition-all shadow-lg w-full sm:w-auto">Suscribirse</button>
+                </form>
+            </section>
+            
+            <!-- Home Footer -->
+            <footer class="bg-[#003527] text-[#fbf9f5] w-full relative overflow-hidden">
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10 md:gap-12 px-6 md:px-12 py-12 md:py-20 w-full max-w-7xl mx-auto z-10 relative">
+                    <div class="space-y-4 md:space-y-6">
+                        <h4 class="font-label text-[10px] md:text-xs tracking-widest uppercase text-[#6ffbbe]">Contacto</h4>
+                        <p class="font-body text-[#fbf9f5]/60 text-xs md:text-sm leading-relaxed">
+                            Calle de la Selva 42, Bogotá<br/>hola@tourtuga.com<br/>+57 (300) 123 4567
+                        </p>
+                    </div>
+                    <div class="space-y-4 md:space-y-6">
+                        <h4 class="font-label text-[10px] md:text-xs tracking-widest uppercase text-[#6ffbbe]">Navegación</h4>
+                        <ul class="space-y-3 md:space-y-4 font-body text-xs md:text-sm">
+                            <li><button onclick="navigateTo('view-catalog')" class="text-[#fbf9f5]/60 hover:text-[#6ffbbe] active:scale-95 transition-all">Destinos</button></li>
+                            <li><button onclick="navigateTo('view-ethos')" class="text-[#fbf9f5]/60 hover:text-[#6ffbbe] active:scale-95 transition-all">Manifiesto</button></li>
+                        </ul>
+                    </div>
+                    <div class="space-y-4 md:space-y-6 sm:col-span-2 md:col-span-1">
+                        <h4 class="font-label text-[10px] md:text-xs tracking-widest uppercase text-[#6ffbbe]">Síguenos</h4>
+                        <div class="flex gap-6 text-[#fbf9f5]/60 text-xs md:text-sm">
+                            <a class="hover:text-[#6ffbbe] active:scale-95 transition-all" href="#">Instagram</a>
+                            <a class="hover:text-[#6ffbbe] active:scale-95 transition-all" href="#">LinkedIn</a>
+                        </div>
+                        <div class="pt-6 md:pt-8">
+                            <p class="font-body text-[10px] md:text-xs text-[#fbf9f5]/40 leading-relaxed">© 2024 TOURTUGA. Curated with intention.</p>
+                        </div>
+                    </div>
+                </div>
+                <span class="text-[80px] sm:text-[120px] md:text-[240px] font-headline opacity-5 absolute left-0 -bottom-4 md:-bottom-10 text-[#fbf9f5] pointer-events-none select-none">TOURTUGA</span>
+            </footer>
+        </div>
+
+        <!-- ==================== VIEW: CATALOGO ==================== -->
+        <div id="view-catalog" class="spa-view pt-24 md:pt-32 pb-16 md:pb-24">
+            <!-- Hero & Header Section -->
+            <section class="max-w-7xl mx-auto px-4 md:px-8 mb-10 md:mb-16 animate-on-scroll">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 md:gap-8 border-b border-outline-variant/30 pb-8 md:pb-12">
+                    <div class="max-w-2xl">
+                        <span class="font-label text-secondary uppercase tracking-[0.3em] text-[10px] md:text-xs font-bold mb-3 md:mb-4 block">Exploración Curada</span>
+                        <h1 class="font-headline text-5xl sm:text-6xl md:text-8xl text-primary leading-tight tracking-tighter">Nuestras Rutas</h1>
+                    </div>
+                    <div class="max-w-sm">
+                        <p class="text-on-surface-variant leading-relaxed text-sm md:text-lg italic font-headline">
+                            Una selección meticulosa de expediciones para el viajero que busca trascender lo convencional.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Filter Bar -->
+            <section class="max-w-7xl mx-auto px-4 md:px-8 mb-8 md:mb-12 animate-on-scroll overflow-x-auto no-scrollbar pb-2">
+                <div class="flex items-center gap-x-6 md:gap-x-12 min-w-max">
+                    <button class="font-label text-primary font-bold border-b-2 border-primary pb-1 tracking-widest text-xs md:text-sm uppercase whitespace-nowrap">Todos</button>
+                    <button class="font-label text-on-surface-variant hover:text-primary transition-colors tracking-widest text-xs md:text-sm uppercase whitespace-nowrap">Amazonas</button>
+                    <button class="font-label text-on-surface-variant hover:text-primary transition-colors tracking-widest text-xs md:text-sm uppercase whitespace-nowrap">Andes</button>
+                    <button class="font-label text-on-surface-variant hover:text-primary transition-colors tracking-widest text-xs md:text-sm uppercase whitespace-nowrap">Caribe</button>
+                    <button class="font-label text-on-surface-variant hover:text-primary transition-colors tracking-widest text-xs md:text-sm uppercase whitespace-nowrap">Pacífico</button>
+                </div>
+            </section>
+
+            <!-- Destination Grid -->
+            <section class="max-w-7xl mx-auto px-4 md:px-8 animate-on-scroll">
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 border-l border-t border-outline-variant/30">
+                    <!-- Cards (1 to 5) -->
+                    <!-- Card 1 -->
+                    <div onclick="navigateTo('view-details')" class="group grayscale-hover border-r border-b border-outline-variant/30 p-6 md:p-8 flex flex-col h-full bg-surface hover:bg-surface-container-low transition-colors duration-500 cursor-pointer active:scale-[0.98]">
+                        <div class="aspect-[4/5] overflow-hidden mb-6 md:mb-8 relative rounded-sm">
+                            <img loading="lazy" alt="Amazonas Expedition" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCw_2yAtLYPyBN0lAOYaMZtsJLdl5K7DF_QjaZR2ZKO4mF1EWiQJQ0wLgwCpWq5UGkhf_7wMcCQ8YRS4L-j7p4DDXE7evHOZrE20jztaYteot6bzlog-DP_1zSqhYcn6Re1WlWbBMtOGQrm-k4_CO-21sUGSL28EU9LLnmggUJjhaLH-Weg1Z9g-I-b5M5cCycYq50PrpX00pwDkG4XiGD12mJDAqSPfZr_qJ9djsQvO0DwBI5ZxOIJ_8SqdZ9FEm5i3iRFV2BnczU"/>
+                            <div class="absolute top-3 right-3 md:top-4 md:right-4 bg-primary px-2 md:px-3 py-1">
+                                <span class="text-[8px] md:text-[10px] text-on-primary font-label tracking-widest uppercase">Destacado</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-col flex-grow">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-headline text-2xl md:text-3xl text-primary group-hover:text-secondary transition-colors duration-300">Corazón del Amazonas</h3>
+                                <span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">arrow_outward</span>
+                            </div>
+                            <p class="font-label text-[10px] md:text-[11px] uppercase tracking-[0.2em] text-on-surface-variant mb-4 md:mb-6 font-semibold">6 Días • Nivel Experto</p>
+                            <div class="mt-auto flex items-end justify-between">
+                                <div>
+                                    <span class="block text-[8px] md:text-[10px] font-label uppercase tracking-widest text-on-surface-variant opacity-60">Inversión desde</span>
+                                    <span class="text-xl md:text-2xl font-headline font-bold text-primary">$3.450 USD</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div onclick="navigateTo('view-details')" class="group grayscale-hover border-r border-b border-outline-variant/30 p-6 md:p-8 flex flex-col h-full bg-surface hover:bg-surface-container-low transition-colors duration-500 cursor-pointer active:scale-[0.98]">
+                        <div class="aspect-[4/5] overflow-hidden mb-6 md:mb-8 relative rounded-sm">
+                            <img loading="lazy" alt="Andes Peaks" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCa6YyBndE8BogEyrO1jtZBGkBhw2ojM_45Jp5MQEMNzK-o3IaoBHsXF-UIkngtbqRd8pRujsNzInm1D7hz4dbHQOQfozpRHDEejWuoX6sgabjfLAKd57edg-JQhDtC9zIzKjHi-7BsHFW9G0SyOV9JzitHliM_J5xbTdz9EHPHHCmTBlnkMY8RKKzyWCY_uCPkcfNjeaIKq9DUuSsMtsOtCl1br0WC-7U0pLlI7EMmeOkWw_pXNtGE8eRlM93Sy3AqEPmNoe-9ruk"/>
+                        </div>
+                        <div class="flex flex-col flex-grow">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-headline text-2xl md:text-3xl text-primary group-hover:text-secondary transition-colors duration-300">Cumbres Andinas</h3>
+                                <span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">arrow_outward</span>
+                            </div>
+                            <p class="font-label text-[10px] md:text-[11px] uppercase tracking-[0.2em] text-on-surface-variant mb-4 md:mb-6 font-semibold">8 Días • Nivel Élite</p>
+                            <div class="mt-auto flex items-end justify-between">
+                                <div>
+                                    <span class="block text-[8px] md:text-[10px] font-label uppercase tracking-widest text-on-surface-variant opacity-60">Inversión desde</span>
+                                    <span class="text-xl md:text-2xl font-headline font-bold text-primary">$4.100 USD</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 3 -->
+                    <div onclick="navigateTo('view-details')" class="group grayscale-hover border-r border-b border-outline-variant/30 p-6 md:p-8 flex flex-col h-full bg-surface hover:bg-surface-container-low transition-colors duration-500 cursor-pointer active:scale-[0.98]">
+                        <div class="aspect-[4/5] overflow-hidden mb-6 md:mb-8 relative rounded-sm">
+                            <img loading="lazy" alt="Caribbean Shores" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBN03I6pS5ceckCXUBAvl1bHam6hgvRgD7NQGwiycPUkkj0XZFBL_Z39XE9sVUZNI5Mx3fcmN3CUqCphTfIEH0VhxeGB-CsouA_KV6b_rgDt5wy6jcIjsmS23DZrwKxz4RSAaiXyfGasD_EghSZ8_C4FEUlR7AJhQz5uvPKexln5qYJC5pCe7gKeE629tSFcXHGM8rqt3NIfLv61aoVod3DP1Z24PzJ3Ngni496xGeTJdNCApeu2va6Uf5gq8vpl6n-dVuiKmFycbc"/>
+                        </div>
+                        <div class="flex flex-col flex-grow">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-headline text-2xl md:text-3xl text-primary group-hover:text-secondary transition-colors duration-300">Caribe Oculto</h3>
+                                <span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">arrow_outward</span>
+                            </div>
+                            <p class="font-label text-[10px] md:text-[11px] uppercase tracking-[0.2em] text-on-surface-variant mb-4 md:mb-6 font-semibold">5 Días • Nivel Intermedio</p>
+                            <div class="mt-auto flex items-end justify-between">
+                                <div>
+                                    <span class="block text-[8px] md:text-[10px] font-label uppercase tracking-widest text-on-surface-variant opacity-60">Inversión desde</span>
+                                    <span class="text-xl md:text-2xl font-headline font-bold text-primary">$2.800 USD</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 4 -->
+                    <div onclick="navigateTo('view-details')" class="group grayscale-hover border-r border-b border-outline-variant/30 p-6 md:p-8 flex flex-col h-full bg-surface hover:bg-surface-container-low transition-colors duration-500 cursor-pointer active:scale-[0.98]">
+                        <div class="aspect-[4/5] overflow-hidden mb-6 md:mb-8 relative rounded-sm">
+                            <img loading="lazy" alt="Pacific Whale Trail" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlsCUrtBhWxsvCYhgp-4BNc3QAso2kwrLUe5rYxgIsYjI31ilnUzFJia4YXzyT0vNUPFEsxxws4CU3AszU0-l6ZM79z2QCjJe4Mq3eF5-lbbPnoeunLBs1P-GXvtjwqhqJ9W5sW1F79mMIgHo2N-e3yygHry4JFLxTJKcQK6Fnlsy_-77M0987E2Wlan3Xn5Ytz5znGu-c7NqSG2Tzc36vqTUvMXL3hE3RCVPYxocYgF3xTQELhF-lg6vUwCUz4z-Ws9OH9mx3diM"/>
+                        </div>
+                        <div class="flex flex-col flex-grow">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-headline text-2xl md:text-3xl text-primary group-hover:text-secondary transition-colors duration-300">Ruta de Ballenas</h3>
+                                <span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">arrow_outward</span>
+                            </div>
+                            <p class="font-label text-[10px] md:text-[11px] uppercase tracking-[0.2em] text-on-surface-variant mb-4 md:mb-6 font-semibold">4 Días • Nivel Experto</p>
+                            <div class="mt-auto flex items-end justify-between">
+                                <div>
+                                    <span class="block text-[8px] md:text-[10px] font-label uppercase tracking-widest text-on-surface-variant opacity-60">Inversión desde</span>
+                                    <span class="text-xl md:text-2xl font-headline font-bold text-primary">$1.950 USD</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 5 -->
+                    <div onclick="navigateTo('view-details')" class="group grayscale-hover border-r border-b border-outline-variant/30 p-6 md:p-8 flex flex-col h-full bg-surface hover:bg-surface-container-low transition-colors duration-500 cursor-pointer active:scale-[0.98]">
+                        <div class="aspect-[4/5] overflow-hidden mb-6 md:mb-8 relative rounded-sm">
+                            <img loading="lazy" alt="Cloud Forest" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLa8_oGUNmY62BVDvkDxNiDAVebo1iVGvIZSTUJ71bDj_wm2PLWSI2E0NmkRz6eaQdKRYffvylvb7y-RjZKiWRabzNOdveUkYoGXnDuzRXR2EVjUrhJbJ_TB9p0V1R4oU0q9su08QOnHceVDT_byfyOVWpfFQSRtw6gveBinzJXq82t7W-omKoLc_8KFK-SwCSLxwz09ruROrgh5xx3CsP2jXQ5r5JzgGKpIfQ9GYD_K-nggsXrA_OZmgjKjGD38IyZ6OX6foRLiY"/>
+                        </div>
+                        <div class="flex flex-col flex-grow">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-headline text-2xl md:text-3xl text-primary group-hover:text-secondary transition-colors duration-300">Bosque de Niebla</h3>
+                                <span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">arrow_outward</span>
+                            </div>
+                            <p class="font-label text-[10px] md:text-[11px] uppercase tracking-[0.2em] text-on-surface-variant mb-4 md:mb-6 font-semibold">3 Días • Nivel Moderado</p>
+                            <div class="mt-auto flex items-end justify-between">
+                                <div>
+                                    <span class="block text-[8px] md:text-[10px] font-label uppercase tracking-widest text-on-surface-variant opacity-60">Inversión desde</span>
+                                    <span class="text-xl md:text-2xl font-headline font-bold text-primary">$1.200 USD</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 6 - CTA Box -->
+                    <div class="border-r border-b border-outline-variant/30 p-6 md:p-8 flex flex-col justify-center items-center h-full bg-primary text-on-primary text-center">
+                        <span class="font-label text-tertiary-fixed uppercase tracking-widest text-[10px] md:text-xs mb-3 md:mb-4">A la Medida</span>
+                        <h3 class="font-headline text-3xl md:text-4xl mb-4 md:mb-6 leading-tight">Diseña tu propia expedición</h3>
+                        <p class="text-on-primary-container text-xs md:text-sm font-body mb-6 md:mb-8 max-w-xs leading-relaxed">
+                            Curamos itinerarios exclusivos basados en tus intereses geográficos y niveles de desafío.
+                        </p>
+                        <a href="https://wa.me/5491100000000?text=Hola,%20quiero%20dise%C3%B1ar%20mi%20expedici%C3%B3n." target="_blank" class="bg-secondary text-on-secondary px-6 md:px-8 py-3 md:py-4 rounded-sm font-label text-[10px] md:text-xs uppercase tracking-widest hover:-translate-y-1 active:scale-95 transition-transform duration-300 w-full md:w-auto">
+                            Hablar con un Curador
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Catalog Footer Stats -->
+            <section class="max-w-7xl mx-auto px-4 md:px-8 mt-16 md:mt-24 animate-on-scroll">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 border-t border-outline-variant/30 pt-8 md:pt-12 text-center md:text-left">
+                    <div>
+                        <span class="block font-headline text-3xl md:text-4xl text-primary mb-1">12</span>
+                        <span class="block font-label text-[8px] md:text-[10px] uppercase tracking-widest text-on-surface-variant">Destinos Únicos</span>
+                    </div>
+                    <div>
+                        <span class="block font-headline text-3xl md:text-4xl text-primary mb-1">24/7</span>
+                        <span class="block font-label text-[8px] md:text-[10px] uppercase tracking-widest text-on-surface-variant">Soporte Experto</span>
+                    </div>
+                    <div>
+                        <span class="block font-headline text-3xl md:text-4xl text-primary mb-1">100%</span>
+                        <span class="block font-label text-[8px] md:text-[10px] uppercase tracking-widest text-on-surface-variant">Sustentabilidad</span>
+                    </div>
+                    <div>
+                        <span class="block font-headline text-3xl md:text-4xl text-primary mb-1">5.0</span>
+                        <span class="block font-label text-[8px] md:text-[10px] uppercase tracking-widest text-on-surface-variant">Valoración Media</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer Catalog -->
+            <footer class="bg-primary text-[#fbf9f5] w-full mt-16 md:mt-24 relative overflow-hidden">
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10 md:gap-12 px-6 md:px-12 py-12 md:py-20 w-full max-w-7xl mx-auto relative z-10">
+                    <div class="sm:col-span-2 md:col-span-1">
+                        <h4 class="font-headline text-2xl md:text-3xl mb-4 md:mb-6">TOURTUGA</h4>
+                        <p class="text-[#fbf9f5]/60 text-xs md:text-sm leading-relaxed max-w-xs">
+                            Redefiniendo el viaje de exploración a través de una curaduría consciente y profunda del territorio.
+                        </p>
+                    </div>
+                    <div>
+                        <h5 class="font-label text-[10px] md:text-xs uppercase tracking-[0.3em] mb-6 md:mb-8 font-bold text-tertiary-fixed">Explorar</h5>
+                        <ul class="space-y-3 md:space-y-4 font-body text-xs md:text-sm">
+                            <li><button onclick="navigateTo('view-details')" class="text-[#fbf9f5]/60 hover:text-[#6ffbbe] active:scale-95 transition-all">Amazonía profunda</button></li>
+                            <li><button onclick="navigateTo('view-details')" class="text-[#fbf9f5]/60 hover:text-[#6ffbbe] active:scale-95 transition-all">Picos de los Andes</button></li>
+                            <li><button onclick="navigateTo('view-details')" class="text-[#fbf9f5]/60 hover:text-[#6ffbbe] active:scale-95 transition-all">Costa del Pacífico</button></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h5 class="font-label text-[10px] md:text-xs uppercase tracking-[0.3em] mb-6 md:mb-8 font-bold text-tertiary-fixed">Legal &amp; Info</h5>
+                        <div class="flex flex-col gap-3 md:gap-4 font-body text-xs md:text-sm">
+                            <a class="text-[#fbf9f5]/60 hover:text-[#6ffbbe] active:scale-95 transition-all" href="#">Privacidad</a>
+                            <a class="text-[#fbf9f5]/60 hover:text-[#6ffbbe] active:scale-95 transition-all" href="#">Términos</a>
+                            <a class="text-[#fbf9f5]/60 hover:text-[#6ffbbe] active:scale-95 transition-all" href="#">Sustentabilidad</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="px-6 md:px-12 py-6 md:py-8 border-t border-[#fbf9f5]/10 flex flex-col md:flex-row justify-between items-center gap-4 text-[8px] md:text-[10px] font-label uppercase tracking-widest text-[#fbf9f5]/40 max-w-7xl mx-auto relative z-10">
+                    <span>© 2024 TOURTUGA. Curated with intention.</span>
+                    <div class="flex gap-6 md:gap-8">
+                        <a href="#" class="hover:text-white">Instagram</a>
+                        <a href="#" class="hover:text-white">Vimeo</a>
+                        <a href="#" class="hover:text-white">LinkedIn</a>
+                    </div>
+                </div>
+                <div class="text-[60px] sm:text-[120px] md:text-[12rem] font-headline opacity-5 absolute left-[-1rem] md:left-[-2rem] bottom-[-1rem] md:bottom-[-2rem] pointer-events-none select-none text-[#fbf9f5]">
+                    TOURTUGA
+                </div>
+            </footer>
+        </div>
+
+        <!-- ==================== VIEW: DETALLES ==================== -->
+        <div id="view-details" class="spa-view pt-20 md:pt-28 pb-16 md:pb-24">
+            <div class="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-12 md:gap-16">
+                <!-- Left Section: Content -->
+                <section class="space-y-12 md:space-y-16 animate-on-scroll">
+                    <!-- Hero Gallery -->
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-2 text-secondary font-label text-[10px] md:text-xs uppercase tracking-[0.2em]">
+                            <span class="material-symbols-outlined text-sm">location_on</span> Leticia, Amazonas
+                        </div>
+                        <h1 class="text-5xl sm:text-6xl md:text-8xl font-headline italic leading-[0.9] -ml-1">Amazonas Profundo</h1>
+                        <p class="text-base md:text-xl text-primary/80 max-w-2xl font-light leading-relaxed">Una expedición curada hacia el corazón palpitante de la selva. Siete días de inmersión total en ecosistemas vírgenes y culturas ancestrales.</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 h-auto md:h-[600px] mt-6 md:mt-8">
+                            <div class="md:col-span-8 overflow-hidden rounded-sm relative group h-64 sm:h-80 md:h-full">
+                                <img loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCM0MNIuAMUPCe9rtFalOXqFqyd2FCbKGw_0EhZXFO1WXUGLD1LMU4oOQjMCJmD5aIU2RDV1jrkFmfd1fTTN_c9EGy12OX188uT3mGKMkv8DIDj6Lt4IdzKLOXqLJo0NFhjcf3W_chPAkm9tUx0bekRJ9GCC6bL1Dtt7Es7ROAv8xvFUjLw4-dw-BQihE5W7eq0ZDJcyW5qkBGQ_aCJD85gLdN1LiKJIpHqDoq7wGYx1RlBNvnx7rIPSCAqEkH1VZNCKywTg4ZR8Sw"/>
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                            </div>
+                            <div class="md:col-span-4 flex flex-row md:flex-col gap-3 md:gap-4 h-32 sm:h-40 md:h-full">
+                                <div class="w-1/2 md:w-full md:h-1/2 overflow-hidden rounded-sm relative group">
+                                    <img loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtsBqOT8E88W42AsStGVrFhOtczE86uxaK4AouKnZy3x-A4oOszDjl9fLHEClyHSZt3K5QGgPxq4u9PBtc4nhWfLUIQGjQtNnDO49jjtz-lIezK8jPZ_Fp0mVIHcQRdDRozxZr8YGnSItStdE4UXJz00YZOmXUsQRtMEbWz50OzgyX6hWQguHDaV_AD9pUy6o2ZJQ51QFsceTlKRszzpaXVJrPrkl2bCDBTehX7gYtB87Glk3crqiQC7TiRUROt3o8_P-09LZOBZQ"/>
+                                </div>
+                                <div class="w-1/2 md:w-full md:h-1/2 overflow-hidden rounded-sm relative group">
+                                    <img loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjE-nc6xHO_IqLZxmwACzoINg14gjFtfQwULciE32czCwE5zqlKOAkRgcG-fLqAoUKABeXtbZWiNmxohmMT3a8z8nLmHdfq6ZKFYEvZYSN_jar4e6XwtUL5Vt5x7rk39KkTSx8baljX5NkrEAmHt8jZzJFL8C6feW-VE_77I8jU0Mg8KBG0tgMZE_54J7etD38sFzPwle4FOoH1udeWGs8mR_72P8jcfkzb2I-5V-P29Jb_2eP_N2UR_xULG1ocIoHkXKOHHzdAso"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Itinerary (Accordions) -->
+                    <div class="space-y-6 md:space-y-8">
+                        <div class="flex items-baseline gap-3 md:gap-4">
+                            <h2 class="text-3xl md:text-4xl font-headline">La Expedición</h2>
+                            <span class="text-xs md:text-sm font-label text-primary/40">Día a Día</span>
+                        </div>
+                        <div class="space-y-px bg-outline-variant/20 rounded-sm overflow-hidden">
+                            <!-- Day 1 -->
+                            <div class="bg-surface-container-low group">
+                                <button onclick="toggleAccordion(this)" class="w-full px-4 md:px-8 py-6 md:py-10 flex justify-between items-center text-left hover:bg-surface-container-high transition-colors active:bg-surface-container-highest">
+                                    <div class="flex items-center gap-4 md:gap-8">
+                                        <span class="text-xs md:text-sm font-label text-secondary tracking-widest uppercase">01</span>
+                                        <h3 class="text-xl md:text-2xl font-headline">Llegada al Corazón Verde</h3>
+                                    </div>
+                                    <span class="material-symbols-outlined text-primary/30 group-hover:text-primary transition-colors">expand_more</span>
+                                </button>
+                                <div class="accordion-content px-4 md:px-24 text-primary/70 max-w-3xl leading-relaxed text-sm md:text-base">
+                                    Recibimiento en Leticia y traslado en lancha rápida hacia la reserva privada. Al atardecer, realizaremos nuestra primera caminata de reconocimiento para escuchar el despertar de la selva nocturna.
+                                </div>
+                            </div>
+                            <!-- Day 2 -->
+                            <div class="bg-surface-container-low group border-t border-background">
+                                <button onclick="toggleAccordion(this)" class="w-full px-4 md:px-8 py-6 md:py-10 flex justify-between items-center text-left hover:bg-surface-container-high transition-colors active:bg-surface-container-highest">
+                                    <div class="flex items-center gap-4 md:gap-8">
+                                        <span class="text-xs md:text-sm font-label text-secondary tracking-widest uppercase">02</span>
+                                        <h3 class="text-xl md:text-2xl font-headline">Sinfonía de los Lagos</h3>
+                                    </div>
+                                    <span class="material-symbols-outlined text-primary/30">expand_more</span>
+                                </button>
+                                <div class="accordion-content px-4 md:px-24 text-primary/70 max-w-3xl leading-relaxed text-sm md:text-base">
+                                    Exploración en canoa tradicional por los lagos de Yahuarcaca. Avistamiento de delfines rosados y aves endémicas.
+                                </div>
+                            </div>
+                            <!-- Day 3 -->
+                            <div class="bg-surface-container-low group border-t border-background">
+                                <button onclick="toggleAccordion(this)" class="w-full px-4 md:px-8 py-6 md:py-10 flex justify-between items-center text-left hover:bg-surface-container-high transition-colors active:bg-surface-container-highest">
+                                    <div class="flex items-center gap-4 md:gap-8">
+                                        <span class="text-xs md:text-sm font-label text-secondary tracking-widest uppercase">03</span>
+                                        <h3 class="text-xl md:text-2xl font-headline">Encuentro Ancestral</h3>
+                                    </div>
+                                    <span class="material-symbols-outlined text-primary/30">expand_more</span>
+                                </button>
+                                <div class="accordion-content px-4 md:px-24 text-primary/70 max-w-3xl leading-relaxed text-sm md:text-base">
+                                    Visita a la comunidad indígena Tikuna. Intercambio cultural profundo, conociendo sus prácticas de medicina tradicional y cosmovisión de la selva.
+                                </div>
+                            </div>
+                            <!-- Day 4 -->
+                            <div class="bg-surface-container-low group border-t border-background">
+                                <button onclick="toggleAccordion(this)" class="w-full px-4 md:px-8 py-6 md:py-10 flex justify-between items-center text-left hover:bg-surface-container-high transition-colors active:bg-surface-container-highest">
+                                    <div class="flex items-center gap-4 md:gap-8">
+                                        <span class="text-xs md:text-sm font-label text-secondary tracking-widest uppercase">04</span>
+                                        <h3 class="text-xl md:text-2xl font-headline">Navegación Silenciosa</h3>
+                                    </div>
+                                    <span class="material-symbols-outlined text-primary/30">expand_more</span>
+                                </button>
+                                <div class="accordion-content px-4 md:px-24 text-primary/70 max-w-3xl leading-relaxed text-sm md:text-base">
+                                    Expedición nocturna en silencio absoluto para observar caimanes y fauna nocturna bajo el cielo estrellado del Amazonas.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Packing List -->
+                    <div class="bg-surface-container p-6 md:p-12 rounded-sm space-y-6 md:space-y-10">
+                        <div class="space-y-1 md:space-y-2">
+                            <h2 class="text-3xl md:text-4xl font-headline">Qué Llevar</h2>
+                            <p class="text-primary/60 font-light italic text-sm md:text-base">Menos es más. Prepara tu maleta con intención.</p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 md:gap-x-16 gap-y-4 md:gap-y-6">
+                            <div class="flex items-center gap-3 md:gap-4 group cursor-pointer">
+                                <div class="w-4 h-4 md:w-5 md:h-5 border border-primary/20 flex items-center justify-center group-hover:border-secondary transition-colors"></div>
+                                <span class="text-xs md:text-sm font-label tracking-wide uppercase">Ropa de secado rápido</span>
+                            </div>
+                            <div class="flex items-center gap-3 md:gap-4 group cursor-pointer">
+                                <div class="w-4 h-4 md:w-5 md:h-5 border border-primary/20 flex items-center justify-center group-hover:border-secondary transition-colors"></div>
+                                <span class="text-xs md:text-sm font-label tracking-wide uppercase">Botas de caucho</span>
+                            </div>
+                            <div class="flex items-center gap-3 md:gap-4 group cursor-pointer">
+                                <div class="w-4 h-4 md:w-5 md:h-5 border border-primary/20 flex items-center justify-center group-hover:border-secondary transition-colors">
+                                    <span class="material-symbols-outlined text-[8px] md:text-[10px] text-secondary" style="font-variation-settings: 'FILL' 1;">square</span>
+                                </div>
+                                <span class="text-xs md:text-sm font-label tracking-wide uppercase">Cámara con protección</span>
+                            </div>
+                            <div class="flex items-center gap-3 md:gap-4 group cursor-pointer">
+                                <div class="w-4 h-4 md:w-5 md:h-5 border border-primary/20 flex items-center justify-center group-hover:border-secondary transition-colors"></div>
+                                <span class="text-xs md:text-sm font-label tracking-wide uppercase">Repelente orgánico</span>
+                            </div>
+                            <div class="flex items-center gap-3 md:gap-4 group cursor-pointer">
+                                <div class="w-4 h-4 md:w-5 md:h-5 border border-primary/20 flex items-center justify-center group-hover:border-secondary transition-colors"></div>
+                                <span class="text-xs md:text-sm font-label tracking-wide uppercase">Sombrero de ala ancha</span>
+                            </div>
+                            <div class="flex items-center gap-3 md:gap-4 group cursor-pointer">
+                                <div class="w-4 h-4 md:w-5 md:h-5 border border-primary/20 flex items-center justify-center group-hover:border-secondary transition-colors"></div>
+                                <span class="text-xs md:text-sm font-label tracking-wide uppercase">Power bank solar</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Right Sticky Sidebar -->
+                <aside class="relative animate-on-scroll">
+                    <div class="sticky top-24 md:top-32 space-y-6 md:space-y-8">
+                        <!-- Booking Card -->
+                        <div class="bg-surface-container-lowest p-6 md:p-8 border border-outline-variant/10 shadow-2xl shadow-primary/5 rounded-sm">
+                            <div class="space-y-1 pb-4 md:pb-6 border-b border-outline-variant/20">
+                                <span class="text-[10px] md:text-xs font-label uppercase tracking-widest text-primary/50">Inversión</span>
+                                <div class="flex items-baseline gap-2">
+                                    <span class="text-3xl md:text-4xl font-headline font-bold text-primary">$4.850.000</span>
+                                    <span class="text-xs md:text-sm text-primary/40">COP / Persona</span>
+                                </div>
+                            </div>
+                            <div class="py-6 md:py-8 space-y-4 md:space-y-6">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs md:text-sm font-label uppercase tracking-widest">Próximas Fechas</span>
+                                    <span class="text-[10px] md:text-xs bg-tertiary-fixed text-primary px-2 py-0.5 font-bold uppercase">Últimos cupos</span>
+                                </div>
+                                <div class="space-y-2 md:space-y-3">
+                                    <div class="flex justify-between items-center p-3 border border-outline-variant/30 rounded-sm hover:border-secondary transition-colors cursor-pointer active:bg-surface-container-low">
+                                        <div class="flex items-center gap-2 md:gap-3">
+                                            <span class="material-symbols-outlined text-secondary text-base md:text-xl">calendar_today</span>
+                                            <span class="text-xs md:text-sm font-medium">15 — 22 Mayo, 2024</span>
+                                        </div>
+                                        <span class="material-symbols-outlined text-xs text-primary/40">chevron_right</span>
+                                    </div>
+                                    <div class="flex justify-between items-center p-3 border border-outline-variant/30 rounded-sm hover:border-secondary transition-colors cursor-pointer opacity-60 active:bg-surface-container-low">
+                                        <div class="flex items-center gap-2 md:gap-3">
+                                            <span class="material-symbols-outlined text-base md:text-xl">calendar_today</span>
+                                            <span class="text-xs md:text-sm font-medium">08 — 15 Junio, 2024</span>
+                                        </div>
+                                        <span class="material-symbols-outlined text-xs text-primary/40">chevron_right</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="space-y-3 md:space-y-4">
+                                <a href="https://wa.me/5491100000000?text=Hola,%20quiero%20reservar%20la%20expedici%C3%B3n%20Amazonas%20Profundo." target="_blank" class="w-full bg-tertiary-fixed text-primary font-bold py-4 md:py-5 flex items-center justify-center gap-2 md:gap-3 hover:bg-tertiary-fixed-dim hover:-translate-y-1 active:scale-95 transition-all shadow-lg shadow-tertiary-fixed/20 group rounded-sm text-xs md:text-base">
+                                    <span class="material-symbols-outlined text-lg md:text-xl group-hover:scale-110 transition-transform" style="font-variation-settings: 'FILL' 1;">chat</span>
+                                    Reservar vía WhatsApp
+                                </a>
+                                <p class="text-center text-[8px] md:text-[10px] text-primary/40 uppercase tracking-widest leading-relaxed">
+                                    Atención personalizada por expertos curadores de expediciones.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Expert Badge -->
+                        <div class="bg-primary p-4 md:p-6 rounded-sm flex items-center gap-4 md:gap-6">
+                            <img loading="lazy" class="w-12 h-12 md:w-16 md:h-16 rounded-full object-cover grayscale opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3q8Ge7TGwj1WMNWJqssAwlCFHRcK9z3hYO0aCiWwrtT7-BADcIWSlVnmBKxI-DhRQYa0k6cjOtUetvvN8WF4HKevMPVXA6YRlIZFeW7rKBV65MmwiHaYNU9qMg_uT3Sf9IgG3Mk_WX48iMlrLfRnN8Cy9TTuASuwJcFWOAR0s3YfPi1cHf0gmhPtX5WoObcqqQtr8jkkgBQMBU4gcjGaAGS7RZ7rKiGbXaJ79ehMQ-_y24CSwaoTBgkFrPHmxKlvI19TjJUmVvjM"/>
+                            <div class="text-on-primary">
+                                <h4 class="text-[8px] md:text-xs font-label uppercase tracking-widest opacity-60">Líder de Expedición</h4>
+                                <p class="font-headline text-base md:text-lg">Elena Rodríguez</p>
+                                <p class="text-[8px] md:text-[10px] uppercase tracking-tighter text-on-primary-container">Etnóloga &amp; Guía Certificada</p>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Footer Details -->
+            <footer class="bg-[#003527] mt-16 md:mt-32 relative overflow-hidden">
+                <div class="text-[80px] sm:text-[120px] md:text-6xl font-headline opacity-10 absolute left-0 bottom-0 text-[#fbf9f5] select-none pointer-events-none transform translate-y-1/2 -translate-x-1/4">TOURTUGA</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10 md:gap-12 px-6 md:px-12 py-12 md:py-20 w-full max-w-7xl mx-auto relative z-10">
+                    <div class="space-y-4 md:space-y-6 sm:col-span-2 md:col-span-1">
+                        <div class="text-xl md:text-2xl font-headline text-on-primary">TOURTUGA</div>
+                        <p class="text-on-primary/60 text-xs md:text-sm leading-relaxed max-w-xs">Redefiniendo el viaje como un acto de curiosidad profunda y respeto consciente por los rincones más puros del planeta.</p>
+                    </div>
+                    <div class="flex flex-col gap-3 md:gap-4">
+                        <h5 class="text-[10px] md:text-xs font-label uppercase tracking-[0.3em] text-on-primary/40 mb-1 md:mb-2">Comunidad</h5>
+                        <a class="text-on-primary/60 hover:text-tertiary-fixed transition-colors text-xs md:text-sm" href="#">Sustentabilidad</a>
+                        <a class="text-on-primary/60 hover:text-tertiary-fixed transition-colors text-xs md:text-sm" href="#">Términos</a>
+                        <a class="text-on-primary/60 hover:text-tertiary-fixed transition-colors text-xs md:text-sm" href="#">Privacidad</a>
+                    </div>
+                    <div class="flex flex-col gap-3 md:gap-4 items-start md:items-end">
+                        <h5 class="text-[10px] md:text-xs font-label uppercase tracking-[0.3em] text-on-primary/40 mb-1 md:mb-2">Newsletter</h5>
+                        <div class="flex w-full max-w-xs border-b border-on-primary/20 pb-2">
+                            <input class="bg-transparent border-none focus:ring-0 text-on-primary placeholder:text-on-primary/30 w-full text-xs md:text-sm outline-none" placeholder="Tu email" type="email"/>
+                            <button class="text-tertiary-fixed font-label text-[10px] md:text-xs uppercase tracking-widest hover:scale-105 transition-transform">Enviar</button>
+                        </div>
+                        <p class="text-[8px] md:text-[10px] text-on-primary/40 mt-6 md:mt-8">© 2024 TOURTUGA. Curated with intention.</p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+
+        <!-- ==================== VIEW: ETHOS ==================== -->
+        <div id="view-ethos" class="spa-view pt-24 md:pt-32">
+            <!-- Hero Section -->
+            <section class="max-w-7xl mx-auto px-6 md:px-8 mb-16 md:mb-32 animate-on-scroll">
+                <div class="flex flex-col md:flex-row items-baseline gap-2 md:gap-4 mb-6 md:mb-8">
+                    <span class="font-label text-[10px] md:text-xs uppercase tracking-[0.3em] text-secondary">Nuestra Razón de Ser</span>
+                    <div class="h-px bg-outline-variant/30 flex-grow w-full md:w-auto mt-2 md:mt-0"></div>
+                </div>
+                <h1 class="font-headline text-5xl sm:text-7xl md:text-[clamp(4rem,12vw,120px)] leading-[0.9] text-primary serif-tight mb-10 md:mb-16">
+                    Viajar es un <br/><span class="italic text-secondary">acto de resistencia.</span>
+                </h1>
+            </section>
+
+            <!-- Long Form Column -->
+            <article class="max-w-3xl mx-auto px-6 md:px-8 mb-16 md:mb-32 space-y-8 md:space-y-12 animate-on-scroll">
+                <p class="font-headline text-2xl md:text-3xl leading-relaxed text-on-background/90 italic">
+                    En un mundo que se mueve cada vez más rápido, TOURTUGA nace del silencio. Nace de la necesidad de reconectar no solo con el paisaje, sino con la esencia de lo que significa explorar con intención.
+                </p>
+                <div class="h-16 md:h-24 w-px bg-primary mx-auto opacity-20"></div>
+                <div class="space-y-6 md:space-y-8 font-body text-base md:text-lg leading-relaxed text-on-surface-variant">
+                    <p>
+                        No somos una agencia de viajes. Somos curadores de experiencias que desafían el turismo de masas. Creemos firmemente que cada paso dado sobre la tierra debe dejar una huella de respeto, no de erosión. Nuestro compromiso es con la preservación de lo auténtico: desde las lenguas que se apagan hasta los ecosistemas que luchan por respirar.
+                    </p>
+                    <p>
+                        Entendemos la exploración como una forma de educación continua. Cada destino en nuestro portafolio ha sido seleccionado bajo un riguroso criterio de sustentabilidad y valor cultural. No buscamos el "check" en la lista, buscamos la transformación en el espíritu del viajero.
+                    </p>
+                </div>
+            </article>
+
+            <!-- Panoramic Image Break 1 -->
+            <section class="w-full h-[50vh] min-h-[400px] md:h-[716px] mb-16 md:mb-32 overflow-hidden relative animate-on-scroll">
+                <img loading="lazy" alt="Panoramic mountain landscape" class="w-full h-full object-cover scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBz6bY_SJPDx_bnXY7DG6D9GlqWvwy31WE6vOJkTbUujRjDRINTrYSTaFoFSmQdg7XtVVoFiGj8mQaIB_b_39syo0KC8ohfM5NiIEw-AtP1_SHSBFMeeMILrGu_Z8zzruHPKEJBqUtIx_A31iCeOTMhHJL6CWCkj2cpO6LYcxxte9wn0ZLK5BRIh5r11M0XFh5CnkgzoZT5VYJ2QXGNru1-rUvIKZrQymoSdnMSAwMOBuM7NS0VAm08djHEfYGHSqfnalFLPngXHcQ"/>
+                <div class="absolute inset-0 bg-primary/10 mix-blend-multiply"></div>
+                <div class="absolute bottom-6 md:bottom-12 left-6 md:left-12 right-6 md:right-12 flex flex-col md:flex-row justify-between md:items-end gap-2 md:gap-0">
+                    <p class="font-label text-white/80 text-[8px] md:text-xs uppercase tracking-widest">Latitud 19.4326° N, Longitud 99.1332° W</p>
+                    <p class="font-headline italic text-white text-xl md:text-2xl">Donde el cielo toca la tierra.</p>
+                </div>
+            </section>
+
+            <!-- Impact Stats Section -->
+            <section class="max-w-7xl mx-auto px-6 md:px-8 mb-24 md:mb-48 animate-on-scroll">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-0 border-t border-b border-outline-variant/30">
+                    <div class="py-10 md:py-16 md:pr-12 border-b md:border-b-0 md:border-r border-outline-variant/30 group text-center md:text-left">
+                        <span class="font-label text-[10px] md:text-xs uppercase tracking-widest text-on-surface-variant mb-2 md:mb-4 block">Responsabilidad</span>
+                        <h3 class="font-headline text-5xl md:text-7xl text-primary mb-2 group-hover:text-secondary transition-colors duration-500">100%</h3>
+                        <p class="font-body text-xs md:text-sm text-on-surface-variant font-medium">Impacto Local Directo en cada expedición reservada.</p>
+                    </div>
+                    <div class="py-10 md:py-16 md:px-12 border-b md:border-b-0 md:border-r border-outline-variant/30 group text-center md:text-left">
+                        <span class="font-label text-[10px] md:text-xs uppercase tracking-widest text-on-surface-variant mb-2 md:mb-4 block">Conservación</span>
+                        <h3 class="font-headline text-5xl md:text-7xl text-primary mb-2 group-hover:text-secondary transition-colors duration-500">50k</h3>
+                        <p class="font-body text-xs md:text-sm text-on-surface-variant font-medium">Hectáreas Protegidas mediante nuestras alianzas de reforestación.</p>
+                    </div>
+                    <div class="py-10 md:py-16 md:pl-12 group text-center md:text-left">
+                        <span class="font-label text-[10px] md:text-xs uppercase tracking-widest text-on-surface-variant mb-2 md:mb-4 block">Comunidad</span>
+                        <h3 class="font-headline text-5xl md:text-7xl text-primary mb-2 group-hover:text-secondary transition-colors duration-500">12+</h3>
+                        <p class="font-body text-xs md:text-sm text-on-surface-variant font-medium">Proyectos Indígenas integrados en nuestra red de guías expertos.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Asymmetric Text + Photo Block -->
+            <section class="max-w-7xl mx-auto px-6 md:px-8 mb-24 md:mb-48 animate-on-scroll">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-center">
+                    <div class="md:col-span-7 relative">
+                        <div class="aspect-[4/5] bg-surface-container-low overflow-hidden rounded-sm">
+                            <img loading="lazy" alt="Artistic nature photo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDu-aOIk5b4RjLCWsXmYugKvE9ryK0T6K6D8FMCu9Tpbf-xD5bLosl60mF_XrhSQdVqp-niw5T5wF8fByjGEqXRqKoBcMGKkoq09udotJCzkyzcjZAtzQCDkS6-s6NKJN2LCcAs9flI7T6ZhkTWGhCme0ThtQQcSSpKRMGXRT3ctj1GQLlp9E_EvPftzCJwkJoKxbNvKkkJ8hGOD-bem69Jpw3CwbY32l10m0_udSMVCeP50yIWNy3LF4QWUpZGJE1UmGL6cPtK8o"/>
+                        </div>
+                        <div class="absolute -bottom-6 -right-4 md:-bottom-8 md:-right-16 bg-primary text-on-primary p-6 md:p-12 max-w-[80%] md:max-w-sm hidden sm:block shadow-xl">
+                            <p class="font-headline text-base md:text-xl leading-relaxed italic">"El viaje no termina nunca. Solo los viajeros terminan. Y ellos también pueden subsistir en memoria."</p>
+                        </div>
+                    </div>
+                    <div class="md:col-span-5 md:pl-12">
+                        <h2 class="font-headline text-4xl md:text-5xl text-primary mb-6 md:mb-8 serif-tight leading-tight">Nuestra promesa es la transparencia total.</h2>
+                        <div class="space-y-4 md:space-y-6 text-on-surface-variant font-body leading-relaxed text-sm md:text-base">
+                            <p>Cada expedición es auditada para asegurar que el capital fluya directamente a quienes custodian la tierra. Eliminamos intermediarios innecesarios para empoderar a las comunidades locales.</p>
+                            <p>Nuestro ethos no es una estrategia de marketing; es un sistema operativo. Cada decisión, desde la elección de un alojamiento hasta la ruta de un sendero, pasa por el filtro de nuestro impacto ético.</p>
+                            <a class="inline-flex items-center gap-2 font-label text-[10px] md:text-xs uppercase tracking-widest text-secondary font-bold hover:gap-4 active:scale-95 transition-all group pt-4" href="#">
+                                Leer informe de transparencia 
+                                <span class="material-symbols-outlined text-sm">arrow_right_alt</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Final Call to Action -->
+            <section class="bg-primary py-24 md:py-32 relative overflow-hidden animate-on-scroll">
+                <div class="absolute inset-0 opacity-10 pointer-events-none">
+                    <span class="font-headline text-[40vw] md:text-[30vw] text-white absolute -bottom-10 md:-bottom-20 -left-10 md:-left-20 select-none">ETHOS</span>
+                </div>
+                <div class="max-w-3xl mx-auto px-6 md:px-8 text-center relative z-10">
+                    <h2 class="font-headline text-4xl sm:text-5xl md:text-6xl text-white mb-8 md:mb-12 italic">¿Estás listo para explorar con intención?</h2>
+                    <a href="https://wa.me/5491100000000?text=Hola,%20estoy%20listo%20para%20comenzar%20mi%20viaje." target="_blank" class="inline-block bg-secondary text-on-secondary px-8 md:px-12 py-4 md:py-5 rounded-sm font-label text-xs md:text-sm uppercase tracking-[0.3em] font-bold hover:-translate-y-1 active:scale-95 transition-transform duration-300 shadow-xl">
+                        Comienza tu Viaje
+                    </a>
+                </div>
+            </section>
+
+            <!-- Footer Ethos -->
+            <footer class="bg-[#003527] dark:bg-[#001a13] w-full relative overflow-hidden">
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10 md:gap-12 px-6 md:px-12 py-12 md:py-20 w-full relative z-10 max-w-7xl mx-auto">
+                    <div class="sm:col-span-2 md:col-span-1">
+                        <h4 class="font-headline text-xl md:text-2xl text-[#fbf9f5] mb-4 md:mb-6 serif-tight">TOURTUGA</h4>
+                        <p class="text-[#fbf9f5]/60 font-body text-xs md:text-sm leading-relaxed max-w-xs">Curadores de expediciones conscientes para el explorador moderno que busca el silencio y la verdad.</p>
+                    </div>
+                    <div class="flex flex-col gap-3 md:gap-4">
+                        <span class="font-label text-[8px] md:text-[10px] uppercase tracking-widest text-[#fbf9f5]/40 mb-1 md:mb-2">Legal &amp; Info</span>
+                        <a class="text-[#fbf9f5]/60 font-label text-[10px] md:text-xs uppercase tracking-widest hover:text-[#6ffbbe] active:scale-95 transition-all" href="#">Privacidad</a>
+                        <a class="text-[#fbf9f5]/60 font-label text-[10px] md:text-xs uppercase tracking-widest hover:text-[#6ffbbe] active:scale-95 transition-all" href="#">Términos</a>
+                        <a class="text-[#fbf9f5]/60 font-label text-[10px] md:text-xs uppercase tracking-widest hover:text-[#6ffbbe] active:scale-95 transition-all" href="#">Sustentabilidad</a>
+                    </div>
+                    <div class="flex flex-col justify-between items-start md:items-end">
+                        <div class="flex gap-6">
+                            <span class="material-symbols-outlined text-[#fbf9f5]/60 hover:text-[#6ffbbe] cursor-pointer active:scale-95 transition-transform">public</span>
+                            <span class="material-symbols-outlined text-[#fbf9f5]/60 hover:text-[#6ffbbe] cursor-pointer active:scale-95 transition-transform">potted_plant</span>
+                            <span class="material-symbols-outlined text-[#fbf9f5]/60 hover:text-[#6ffbbe] cursor-pointer active:scale-95 transition-transform">mail</span>
+                        </div>
+                        <p class="text-[#fbf9f5]/60 font-body text-[8px] md:text-[10px] mt-8 md:mt-0">© 2024 TOURTUGA. Curated with intention.</p>
+                    </div>
+                </div>
+                <div class="text-[60px] sm:text-[120px] md:text-6xl font-headline opacity-10 absolute left-0 bottom-0 text-[#fbf9f5] translate-y-1/2 -translate-x-4 md:-translate-x-10 pointer-events-none select-none">TOURTUGA</div>
+            </footer>
+        </div>
+
+    </main>
+
+    <!-- JS Logic for SPA, History API, Mobile Menu & Animations -->
+    <script>
+        // Mobile Menu Logic
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        let isMenuOpen = false;
+
+        function toggleMobileMenu() {
+            isMenuOpen = !isMenuOpen;
+            if(isMenuOpen) {
+                mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+                mobileMenu.classList.add('opacity-100', 'pointer-events-auto');
+                menuIcon.innerText = 'close';
+                document.body.style.overflow = 'hidden'; 
+            } else {
+                closeMobileMenu();
+            }
+        }
+
+        function closeMobileMenu() {
+            isMenuOpen = false;
+            mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+            mobileMenu.classList.remove('opacity-100', 'pointer-events-auto');
+            menuIcon.innerText = 'menu';
+            document.body.style.overflow = ''; 
+        }
+
+        // SPA Router Logic with HTML5 History API
+        function navigateTo(viewId, pushToHistory = true) {
+            if (pushToHistory) {
+                const hash = viewId.replace('view-', '');
+                history.pushState({ viewId: viewId }, '', '#' + hash);
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            document.querySelectorAll('.spa-view.active').forEach(el => {
+                if(el.id === viewId) return; // Already on this view
+                el.style.opacity = '0';
+                setTimeout(() => {
+                    el.classList.remove('active');
+                    const target = document.getElementById(viewId);
+                    if(target) {
+                        target.classList.add('active');
+                        setTimeout(() => {
+                            target.style.opacity = '1';
+                            observeElements();
+                        }, 50);
+                    }
+                }, 400); 
+            });
+        }
+
+        // Handle Browser Back/Forward Buttons
+        window.addEventListener('popstate', (event) => {
+            if (isMenuOpen) closeMobileMenu(); // Ensure menu closes if user presses back
+            
+            if (event.state && event.state.viewId) {
+                navigateTo(event.state.viewId, false);
+            } else {
+                // Fallback to hash parsing
+                const hash = window.location.hash.replace('#', '');
+                const viewId = hash ? 'view-' + hash : 'view-home';
+                if(document.getElementById(viewId)) {
+                    navigateTo(viewId, false);
+                } else {
+                    navigateTo('view-home', false);
+                }
+            }
+        });
+
+        // Accordion Logic
+        function toggleAccordion(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('.material-symbols-outlined');
+            if (content.classList.contains('open')) {
+                content.classList.remove('open');
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                document.querySelectorAll('.accordion-content').forEach(c => c.classList.remove('open'));
+                document.querySelectorAll('.accordion-content').forEach(c => {
+                    const prevBtn = c.previousElementSibling;
+                    if(prevBtn) {
+                        const prevIcon = prevBtn.querySelector('.material-symbols-outlined');
+                        if(prevIcon && prevIcon.innerText === 'expand_more') prevIcon.style.transform = 'rotate(0deg)';
+                    }
+                });
+                content.classList.add('open');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // Intersection Observer for Scroll Animations
+        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in-up');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        function observeElements() {
+            document.querySelectorAll('.animate-on-scroll').forEach(el => {
+                el.classList.remove('animate-fade-in-up');
+                el.style.opacity = '0'; 
+                observer.observe(el);
+            });
+        }
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check initial URL hash to load correct view
+            const hash = window.location.hash.replace('#', '');
+            const initialView = hash ? 'view-' + hash : 'view-home';
+            
+            // Set initial history state
+            history.replaceState({ viewId: initialView }, '', window.location.hash || '#home');
+            
+            // Setup initial view visibility
+            document.querySelectorAll('.spa-view').forEach(el => {
+                if(el.id === initialView) {
+                    el.classList.add('active');
+                    el.style.opacity = '1';
+                } else {
+                    el.classList.remove('active');
+                    el.style.opacity = '0';
+                }
+            });
+
+            observeElements();
+        });
+    </script>
+
+    <!-- Three.js Logic for Floating Turtle Widget -->
+    <script type="module">
+        import * as THREE from 'three';
+
+        const container = document.getElementById('turtle-widget');
+        
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+        camera.position.set(0, 2, 7); 
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); 
+        container.appendChild(renderer.domElement);
+
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+        scene.add(ambientLight);
+        const mainLight = new THREE.DirectionalLight(0xffffff, 1.2);
+        mainLight.position.set(5, 10, 7);
+        scene.add(mainLight);
+
+        const matSkin = new THREE.MeshStandardMaterial({ color: 0x81c784, roughness: 0.3 });
+        const matShell = new THREE.MeshStandardMaterial({ color: 0x00796b, roughness: 0.2, flatShading: true });
+        const matRim = new THREE.MeshStandardMaterial({ color: 0xffd54f, roughness: 0.4 });
+        const matBlack = new THREE.MeshBasicMaterial({ color: 0x212121 });
+
+        const turtle = new THREE.Group();
+        turtle.scale.set(0.8, 0.8, 0.8); 
+
+        const body = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 24), matSkin);
+        body.scale.set(1.2, 0.6, 1.4);
+        turtle.add(body);
+
+        const shell = new THREE.Mesh(new THREE.IcosahedronGeometry(1.2, 1), matShell);
+        shell.scale.set(1.1, 0.6, 1.2);
+        shell.position.y = 0.3;
+        turtle.add(shell);
+
+        const rim = new THREE.Mesh(new THREE.TorusGeometry(1.25, 0.15, 12, 32), matRim);
+        rim.rotation.x = Math.PI / 2;
+        rim.scale.set(1, 1, 1.1);
+        rim.position.y = 0.15;
+        turtle.add(rim);
+
+        const headGroup = new THREE.Group();
+        headGroup.position.set(0, 0.1, 1.6);
+        turtle.add(headGroup);
+
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.65, 32, 32), matSkin);
+        headGroup.add(head);
+
+        const eyeGeo = new THREE.SphereGeometry(0.12, 16, 16);
+        const eyeL = new THREE.Mesh(eyeGeo, matBlack); eyeL.position.set(0.3, 0.15, 0.55);
+        const eyeR = new THREE.Mesh(eyeGeo, matBlack); eyeR.position.set(-0.3, 0.15, 0.55);
+        headGroup.add(eyeL, eyeR);
+
+        const finGeo = new THREE.CapsuleGeometry(0.2, 0.6, 8, 16);
+        const createFin = (x, z, rotY) => {
+            const fin = new THREE.Mesh(finGeo, matSkin);
+            fin.position.set(x, -0.2, z);
+            fin.rotation.x = Math.PI / 2;
+            fin.rotation.z = rotY;
+            return fin;
+        };
+        const fFL = createFin(1.2, 0.8, -Math.PI/4);
+        const fFR = createFin(-1.2, 0.8, Math.PI/4);
+        const fBL = createFin(0.9, -1.1, Math.PI/4);
+        const fBR = createFin(-0.9, -1.1, -Math.PI/4);
+        turtle.add(fFL, fFR, fBL, fBR);
+
+        scene.add(turtle);
+
+        let targetX = 0;
+        let targetY = 0;
+        
+        window.addEventListener('mousemove', (e) => {
+            targetX = (e.clientX / window.innerWidth) * 2 - 1;
+            targetY = -(e.clientY / window.innerHeight) * 2 + 1;
+        });
+
+        window.addEventListener('touchmove', (e) => {
+            if(e.touches.length > 0) {
+                targetX = (e.touches[0].clientX / window.innerWidth) * 2 - 1;
+                targetY = -(e.touches[0].clientY / window.innerHeight) * 2 + 1;
+            }
+        }, { passive: true });
+
+        let jumpY = 0;
+        let jumpVelocity = 0;
+        let isJumping = false;
+
+        container.addEventListener('click', () => {
+            if(!isJumping) {
+                isJumping = true;
+                jumpVelocity = 0.25;
+                fFL.rotation.y = -0.8; fFR.rotation.y = 0.8; 
+            }
+        });
+
+        const clock = new THREE.Clock();
+        function animate() {
+            requestAnimationFrame(animate);
+            const t = clock.getElapsedTime();
+
+            if(isJumping) {
+                jumpY += jumpVelocity;
+                jumpVelocity -= 0.02; 
+                if(jumpY <= 0) {
+                    jumpY = 0;
+                    isJumping = false;
+                    fFL.rotation.y = 0; fFR.rotation.y = 0;
+                }
+            }
+
+            turtle.position.y = Math.sin(t * 3) * 0.1 + jumpY;
+            if(!isJumping) {
+                fFL.rotation.y = Math.sin(t * 4) * 0.3;
+                fFR.rotation.y = -Math.sin(t * 4) * 0.3;
+            }
+
+            headGroup.rotation.y = THREE.MathUtils.lerp(headGroup.rotation.y, -targetX * 1.5, 0.1);
+            headGroup.rotation.x = THREE.MathUtils.lerp(headGroup.rotation.x, targetY * 0.8, 0.1);
+
+            turtle.rotation.y = THREE.MathUtils.lerp(turtle.rotation.y, targetX * 0.5, 0.05);
+
+            renderer.render(scene, camera);
+        }
+
+        window.addEventListener('resize', () => {
+            camera.aspect = container.clientWidth / container.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(container.clientWidth, container.clientHeight);
+        });
+
+        animate();
+    </script>
+</body>
+</html>
